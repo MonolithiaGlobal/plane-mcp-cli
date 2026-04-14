@@ -210,6 +210,77 @@ The CLI auto-detects the protocol (tries HTTPS first, falls back to HTTP) and ap
 | `-h, --help` | Show help |
 | `-V, --version` | Show version |
 
+## MCP Server (Model Context Protocol)
+
+Monoplane includes a built-in MCP server so Claude (and other LLM clients) can manage your Plane instance directly.
+
+### Setup with Claude Code
+
+Add to your Claude Code MCP config (`~/.claude/claude_desktop_config.json` or project `.mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "monoplane": {
+      "command": "monoplane-mcp"
+    }
+  }
+}
+```
+
+Or if using npx without global install:
+
+```json
+{
+  "mcpServers": {
+    "monoplane": {
+      "command": "npx",
+      "args": ["-y", "monoplane", "monoplane-mcp"]
+    }
+  }
+}
+```
+
+### Prerequisites
+
+Before using the MCP server, configure at least one Plane instance via the CLI:
+
+```bash
+monoplane instance add -n work -u plane.mycompany.com -k <api-key> -w <workspace-slug>
+```
+
+The MCP server reads the same config file (`~/.config/monoplane/config.toml`) as the CLI.
+
+### Available Tools (64 total)
+
+| Category | Tools |
+|----------|-------|
+| Auth | `plane_get_me` |
+| Projects | `plane_list_projects`, `plane_create_project`, `plane_get_project`, `plane_update_project`, `plane_delete_project`, `plane_archive_project`, `plane_unarchive_project` |
+| Issues | `plane_list_issues`, `plane_create_issue`, `plane_get_issue`, `plane_update_issue`, `plane_delete_issue`, `plane_search_issues` |
+| States | `plane_list_states`, `plane_create_state`, `plane_update_state`, `plane_delete_state` |
+| Labels | `plane_list_labels`, `plane_create_label`, `plane_update_label`, `plane_delete_label` |
+| Cycles | `plane_list_cycles`, `plane_create_cycle`, `plane_get_cycle`, `plane_update_cycle`, `plane_delete_cycle`, `plane_add_issues_to_cycle`, `plane_remove_issue_from_cycle` |
+| Modules | `plane_list_modules`, `plane_create_module`, `plane_get_module`, `plane_update_module`, `plane_delete_module`, `plane_add_issues_to_module`, `plane_remove_issue_from_module` |
+| Comments | `plane_list_comments`, `plane_create_comment`, `plane_update_comment`, `plane_delete_comment` |
+| Activity | `plane_list_activity` |
+| Pages | `plane_list_pages`, `plane_create_page`, `plane_get_page` |
+| Members | `plane_list_members` |
+| Invitations | `plane_list_invitations`, `plane_create_invitation`, `plane_delete_invitation` |
+| Customers | `plane_list_customers`, `plane_create_customer`, `plane_get_customer`, `plane_update_customer`, `plane_delete_customer` |
+| Properties | `plane_list_properties`, `plane_create_property`, `plane_delete_property` |
+| Types | `plane_list_issue_types` |
+| Estimates | `plane_list_estimates`, `plane_create_estimate`, `plane_delete_estimate` |
+| Intake | `plane_list_intake_issues`, `plane_create_intake_issue`, `plane_update_intake_issue`, `plane_delete_intake_issue` |
+
+### Example prompts with Claude
+
+> "List all projects in my workspace"
+> "Create a high-priority bug in the Auth project: login fails on Safari"
+> "What issues are in the current sprint?"
+> "Move all unfinished items from Sprint 3 to Sprint 4"
+> "Add a comment to issue X saying the fix is deployed"
+
 ## License
 
 [AGPL-3.0](LICENSE)
