@@ -174,24 +174,25 @@ server.registerTool(
 server.registerTool(
   "plane_list_issues",
   {
-    description: "List work items (issues) in a project",
+    description: "List work items (issues) in a project. By default expands state, assignees, and labels so you get full details (names, colors) instead of raw UUIDs.",
     inputSchema: {
       project_id: z.string().describe("Project UUID"),
       per_page: z.number().min(1).max(100).optional().describe("Results per page"),
       cursor: z.string().optional().describe("Pagination cursor"),
       order_by: z.string().optional().describe("Sort field"),
-      expand: z.string().optional().describe("Expand related fields (e.g. state,assignees,labels)"),
+      expand: z.string().optional().describe("Expand related fields — defaults to 'state,assignees,labels' for readable output"),
     },
   },
   async ({ project_id, per_page, cursor, order_by, expand }) => {
     const { client, workspace } = getClient();
-    const params: Record<string, string | number> = {};
+    const params: Record<string, string | number> = {
+      expand: expand ?? "state,assignees,labels",
+    };
     if (per_page) params.per_page = per_page;
     if (cursor) params.cursor = cursor;
     if (order_by) params.order_by = order_by;
-    if (expand) params.expand = expand;
     const qs = Object.entries(params).map(([k, v]) => `${k}=${v}`).join("&");
-    const path = `/workspaces/${workspace}/projects/${project_id}/work-items/${qs ? `?${qs}` : ""}`;
+    const path = `/workspaces/${workspace}/projects/${project_id}/work-items/?${qs}`;
     const res = await client.get(path);
     return json(res);
   }
@@ -235,16 +236,16 @@ server.registerTool(
 server.registerTool(
   "plane_get_issue",
   {
-    description: "Get details of a specific work item",
+    description: "Get details of a specific work item. By default expands state, assignees, and labels for readable output.",
     inputSchema: {
       project_id: z.string().describe("Project UUID"),
       issue_id: z.string().describe("Work item UUID"),
-      expand: z.string().optional().describe("Expand related fields"),
+      expand: z.string().optional().describe("Expand related fields — defaults to 'state,assignees,labels'"),
     },
   },
   async ({ project_id, issue_id, expand }) => {
     const { client, workspace } = getClient();
-    const qs = expand ? `?expand=${expand}` : "";
+    const qs = `?expand=${expand ?? "state,assignees,labels"}`;
     const issue = await client.get(`/workspaces/${workspace}/projects/${project_id}/work-items/${issue_id}/${qs}`);
     return json(issue);
   }
@@ -299,7 +300,7 @@ server.registerTool(
 server.registerTool(
   "plane_search_issues",
   {
-    description: "Search work items in a project by text query",
+    description: "Search work items in a project by text query. Expands state, assignees, and labels by default.",
     inputSchema: {
       project_id: z.string().describe("Project UUID"),
       query: z.string().describe("Search query text"),
@@ -307,7 +308,7 @@ server.registerTool(
   },
   async ({ project_id, query }) => {
     const { client, workspace } = getClient();
-    const res = await client.get(`/workspaces/${workspace}/projects/${project_id}/work-items/search/?search=${encodeURIComponent(query)}`);
+    const res = await client.get(`/workspaces/${workspace}/projects/${project_id}/work-items/search/?search=${encodeURIComponent(query)}&expand=state,assignees,labels`);
     return json(res);
   }
 );
