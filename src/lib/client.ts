@@ -1,3 +1,4 @@
+import { fetch } from "undici";
 import type { PaginatedResponse, ListParams, ApiError } from "../types/api.js";
 
 export class PlaneClient {
@@ -22,7 +23,7 @@ export class PlaneClient {
       "Content-Type": "application/json",
     };
 
-    const res = await globalThis.fetch(url, {
+    const res = await fetch(url, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,

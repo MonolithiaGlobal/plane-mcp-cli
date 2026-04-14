@@ -1,3 +1,5 @@
+import { fetch } from "undici";
+
 const API_PREFIX = "/api/v1";
 
 /**
@@ -65,7 +67,7 @@ async function isReachable(baseUrl: string): Promise<boolean> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await globalThis.fetch(`${baseUrl}/users/me/`, {
+    const res = await fetch(`${baseUrl}/users/me/`, {
       method: "GET",
       signal: controller.signal,
       headers: { "Content-Type": "application/json" },
