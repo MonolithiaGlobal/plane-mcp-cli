@@ -1,5 +1,4 @@
 import { Command } from "commander";
-import { fetch } from "undici";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getContext } from "../lib/context.js";

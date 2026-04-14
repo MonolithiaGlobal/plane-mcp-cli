@@ -1,5 +1,3 @@
-import { fetch } from "undici";
-
 const API_PREFIX = "/api/v1";
 
 /**

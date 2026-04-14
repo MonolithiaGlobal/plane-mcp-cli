@@ -1,4 +1,3 @@
-import { fetch } from "undici";
 import type { PaginatedResponse, ListParams, ApiError } from "../types/api.js";
 
 export class PlaneClient {
