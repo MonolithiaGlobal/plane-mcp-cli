@@ -79,7 +79,7 @@ export function registerAttachmentCommands(program: Command): void {
         const fileBuffer = fs.readFileSync(absPath);
         formData.append("file", new Blob([fileBuffer]), fileName);
 
-        const uploadRes = await fetch(upload.upload_data.url, {
+        const uploadRes = await globalThis.fetch(upload.upload_data.url, {
           method: "POST",
           body: formData,
         });

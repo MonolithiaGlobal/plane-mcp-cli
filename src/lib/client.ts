@@ -22,7 +22,7 @@ export class PlaneClient {
       "Content-Type": "application/json",
     };
 
-    const res = await fetch(url, {
+    const res = await globalThis.fetch(url, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
