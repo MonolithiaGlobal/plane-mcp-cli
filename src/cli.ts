@@ -17,6 +17,7 @@ import { registerPropertyCommands } from "./commands/property.js";
 import { registerEstimateCommands } from "./commands/estimate.js";
 import { registerIntakeCommands } from "./commands/intake.js";
 import { registerAttachmentCommands } from "./commands/attachment.js";
+import { registerCompletionCommands } from "./commands/completion.js";
 
 export function createProgram(): Command {
   const program = new Command();
@@ -49,6 +50,9 @@ export function createProgram(): Command {
   registerEstimateCommands(program);
   registerIntakeCommands(program);
   registerAttachmentCommands(program);
+
+  // Shell completions
+  registerCompletionCommands(program);
 
   return program;
 }
